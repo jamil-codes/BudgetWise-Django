@@ -1,0 +1,46 @@
+{% extends 'budgetwise/layout.html' %}
+
+{% block title %}
+  Login - Budgetwise
+{% endblock %}
+
+{% block body %}
+  <form method="post" action="{% url 'budgetwise:login' %}" class="mx-auto px-3 w-[95dvw] max-w-[1200px]">
+    <h1 class="text-4xl font-medium text-center mb-16 mt-10">Login - Budgetwise</h1>
+    {% csrf_token %}
+
+    {% if error %}
+      <p class="mt-2 text-sm text-red-600 dark:text-red-500">
+        <span class="font-medium">Oops!</span> {{ error }}
+      </p>
+      <br />
+    {% endif %}
+    <label for="username" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Username</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300  dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">@</span>
+      <input autofocus type="text" name="username" id="username" class="  bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Username" value="{{ username }}" />
+    </div>
+    <br />
+    <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300  dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">#</span>
+      <input type="password" name="password" id="password" class="  bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Password" />
+    </div>
+
+    <button type="submit" class="my-6 cursor-pointer px-4 py-2 text-sm font-medium text-center text-white bg-blue-700  hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Login</button>
+    <br />
+    Have no Account? <a href="{% url 'budgetwise:register' %}" class="text-blue-500 underline">Register</a>
+  </form>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const usernameInput = document.getElementById('username')
+      if (usernameInput) {
+        const val = usernameInput.value
+        usernameInput.focus()
+        usernameInput.value = ''
+        usernameInput.value = val // Sets cursor at end
+      }
+    })
+  </script>
+{% endblock %}

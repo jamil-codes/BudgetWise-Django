@@ -1,0 +1,73 @@
+{% extends 'budgetwise/layout.html' %}
+
+{% block title %}
+  Login - Budgetwise
+{% endblock %}
+
+{% block body %}
+  <form method="post" action="{% url 'budgetwise:register' %}" class="mx-auto px-3 w-[95dvw] max-w-[1200px]">
+    <h1 class="text-4xl font-medium text-center mb-16 mt-10">Register - Budgetwise</h1>
+    {% csrf_token %}
+
+    {% if error %}
+      <p class="mt-2 text-sm text-red-600 dark:text-red-500">
+        <span class="font-medium">Oops!</span> {{ error }}
+      </p>
+      <br />
+    {% endif %}
+
+    <label for="fullName" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Full Name</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">
+        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z" />
+        </svg>
+      </span>
+      <input required autofocus type="text" name="full_name" id="fullName" class="bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Full Name" value="{{ full_name }}" />
+    </div>
+    <br />
+    <label for="username" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Username</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">@</span>
+      <input required autofocus type="text" name="username" id="username" class="bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Username" value="{{ username }}" />
+    </div>
+    {% if username_error %}
+      <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ username_error }}</p>
+    {% endif %}
+    <br />
+    <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">#</span>
+      <input required type="password" name="password" id="password" class="bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Password" />
+    </div>
+    {% if password_error %}
+      <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ password_error }}</p>
+    {% endif %}
+
+    <br />
+    <label for="confirm_password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Confirm Password</label>
+    <div class="flex">
+      <span class="select-none inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600">##</span>
+      <input required type="password" name="confirm_password" id="confirm_password" class="bg-gray-50 border border-gray-300 text-gray-900 focus:ring-blue-500 focus:border-blue-500 block flex-1 min-w-0 w-full text-sm p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Confirm Password" />
+    </div>
+    {% if confirm_password_error %}
+      <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ confirm_password_error }}</p>
+    {% endif %}
+
+    <button type="submit" class="my-6 cursor-pointer px-4 py-2 text-sm font-medium text-center text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Register</button>
+    <br />
+    Have Account? <a href="{% url 'budgetwise:login' %}" class="text-blue-500 underline">Login</a>
+  </form>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const fullNameInput = document.getElementById('fullName')
+      if (fullNameInput) {
+        const val = fullNameInput.value
+        fullNameInput.focus()
+        fullNameInput.value = ''
+        fullNameInput.value = val // Sets cursor at end
+      }
+    })
+  </script>
+{% endblock %}

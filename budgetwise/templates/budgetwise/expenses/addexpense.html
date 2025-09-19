@@ -1,0 +1,65 @@
+{% extends 'budgetwise/layout.html' %}
+
+{% block title %}
+  Add Expense - Budgetwise
+{% endblock %}
+
+{% block body %}
+  <div class="py-8 px-4 sm:px-8 max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold mb-6">Add New Expense</h1>
+
+    {% if errors %}
+      <div class="bg-red-100 text-red-700 px-4 py-3  border border-red-300 mb-6">
+        <ul class="list-disc list-inside text-sm">
+          {% for error in errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'budgetwise:addexpense' %}" class="bg-white shadow  p-6 space-y-6 border border-gray-200">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <div>
+        <label for="title" class="block font-semibold text-gray-700 mb-1">Title</label>
+        <input type="text" name="title" id="title" placeholder="e.g. Grocery shopping" class="w-full px-4 py-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" value="{{ old.title|default_if_none:'' }}" required />
+      </div>
+
+      <!-- Amount -->
+      <div>
+        <label for="amount" class="block font-semibold text-gray-700 mb-1">Amount (Rs)</label>
+        <input type="number" name="amount" id="amount" step="0.01" placeholder="e.g. 1500" class="w-full px-4 py-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" value="{{ old.amount|default_if_none:'' }}" required />
+      </div>
+
+      <!-- Date -->
+      <div>
+        <label for="date" class="block font-semibold text-gray-700 mb-1">Date</label>
+        <input type="date" name="date" id="date" class="w-full px-4 py-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" value="{{ today|date:'Y-m-d' }}" required />
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label for="category" class="block font-semibold text-gray-700 mb-1">Category</label>
+        <input type="text" name="category" id="category" list="category-list" placeholder="e.g. Food, Transport" class="w-full px-4 py-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" value="{{ old.category|default_if_none:'' }}" />
+        <datalist id="category-list">
+          {% for category in categories %}
+            <option value="{{ category.name }}" />
+          {% endfor %}
+        </datalist>
+      </div>
+
+      <!-- Notes -->
+      <div>
+        <label for="notes" class="block font-semibold text-gray-700 mb-1">Notes (optional)</label>
+        <textarea name="notes" id="notes" rows="3" placeholder="Any extra details..." class="w-full px-4 py-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">{{ old.notes }}</textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-4 text-right">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 transition shadow">Save Expense</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
